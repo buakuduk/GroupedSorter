@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|c:\\users\\dan_b\\downloads\\devexpresstimergridmvvm_productionready (1)\\devexpresstimergridmvvm_productionready\\infrastructure\\productiongridbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|solutionrelative:infrastructure\\productiongridbehavior.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|c:\\users\\dan_b\\downloads\\devexpresstimergridmvvm_productionready (1)\\devexpresstimergridmvvm_productionready\\models\\ticketrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|solutionrelative:models\\ticketrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|c:\\users\\dan_b\\downloads\\devexpresstimergridmvvm_productionready (1)\\devexpresstimergridmvvm_productionready\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|c:\\users\\dan_b\\downloads\\devexpresstimergridmvvm_productionready (1)\\devexpresstimergridmvvm_productionready\\viewmodels\\columnviewmodel2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|solutionrelative:viewmodels\\columnviewmodel2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|c:\\users\\dan_b\\downloads\\devexpresstimergridmvvm_productionready (1)\\devexpresstimergridmvvm_productionready\\services\\groupsortkeyengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4C0C3D1E-5C71-46B4-9863-1F3B2C3FD7D0}|DevExpressTimerGridMvvm.csproj|solutionrelative:services\\groupsortkeyengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TicketRow.cs",
+              "DocumentMoniker": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\Models\\TicketRow.cs",
+              "RelativeDocumentMoniker": "Models\\TicketRow.cs",
+              "ToolTip": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\Models\\TicketRow.cs",
+              "RelativeToolTip": "Models\\TicketRow.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T17:20:03.688Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductionGridBehavior.cs",
+              "DocumentMoniker": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\Infrastructure\\ProductionGridBehavior.cs",
+              "RelativeDocumentMoniker": "Infrastructure\\ProductionGridBehavior.cs",
+              "ToolTip": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\Infrastructure\\ProductionGridBehavior.cs",
+              "RelativeToolTip": "Infrastructure\\ProductionGridBehavior.cs",
+              "ViewState": "AgIAADMBAAAAAAAAAAAMwK8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T17:21:40.954Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAkwHUAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T17:19:00.371Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ColumnViewModel2.cs",
+              "DocumentMoniker": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\ViewModels\\ColumnViewModel2.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ColumnViewModel2.cs",
+              "ToolTip": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\ViewModels\\ColumnViewModel2.cs",
+              "RelativeToolTip": "ViewModels\\ColumnViewModel2.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAkwBYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T17:18:46.979Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "GroupSortKeyEngine.cs",
+              "DocumentMoniker": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\Services\\GroupSortKeyEngine.cs",
+              "RelativeDocumentMoniker": "Services\\GroupSortKeyEngine.cs",
+              "ToolTip": "C:\\Users\\dan_b\\Downloads\\DevExpressTimerGridMvvm_ProductionReady (1)\\DevExpressTimerGridMvvm_ProductionReady\\Services\\GroupSortKeyEngine.cs",
+              "RelativeToolTip": "Services\\GroupSortKeyEngine.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAD4vxIAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-14T17:18:36.739Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
