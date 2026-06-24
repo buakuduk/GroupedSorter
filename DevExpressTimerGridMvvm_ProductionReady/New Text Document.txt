@@ -32,18 +32,19 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
         string propertyName,
         object? value = null,
         Action? callback = null,
-        int milliseconds = 300)
+        int milliseconds = 300,
+        long? id = null)
     {
         if (milliseconds <= 0)
         {
-            DebugWrite("UNTHROTTLED", propertyName, value);
+            DebugWrite("UNTHROTTLED", propertyName, value, id);
             RaiseOnCapturedContext(propertyName, callback);
             return;
         }
 
         bool shouldStartTimer = false;
 
-        DebugWrite("THROTTLED", propertyName, value);
+        DebugWrite("THROTTLED", propertyName, value, id);
 
         lock (_gate)
         {
@@ -56,11 +57,12 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
                 _throttles[propertyName] = state;
             }
 
-            // Store only the latest value and callback.
+            // Store only the latest value/callback/id.
             // Older values are deliberately overwritten.
             state.HasPendingNotification = true;
             state.LatestValue = value;
             state.Callback = callback;
+            state.LatestId = id;
 
             // Start one timer loop per property only.
             if (!state.IsTimerRunning)
@@ -86,6 +88,7 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
 
             object? latestValue;
             Action? callback;
+            long? latestId;
 
             lock (_gate)
             {
@@ -105,9 +108,10 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
                 state.HasPendingNotification = false;
                 latestValue = state.LatestValue;
                 callback = state.Callback;
+                latestId = state.LatestId;
             }
 
-            DebugWrite("UNTHROTTLED", propertyName, latestValue);
+            DebugWrite("UNTHROTTLED", propertyName, latestValue, latestId);
 
             RaiseOnCapturedContext(propertyName, callback);
         }
@@ -140,13 +144,18 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
     private static void DebugWrite(
         string state,
         string propertyName,
-        object? value)
+        object? value,
+        long? id)
     {
         if (!Debugger.IsAttached)
             return;
 
+        var idText = id.HasValue
+            ? $" ID={id.Value}"
+            : " ID=null";
+
         Debug.WriteLine(
-            $"{DateTime.Now:HH:mm:ss.fff} [{state}] {propertyName} = {value}");
+            $"{DateTime.Now:HH:mm:ss.fff} [{state}] {propertyName}{idText} = {value}");
     }
 
     public void Dispose()
@@ -170,6 +179,8 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
         public object? LatestValue { get; set; }
 
         public Action? Callback { get; set; }
+
+        public long? LatestId { get; set; }
     }
 }
 
@@ -187,89 +198,41 @@ public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChange
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-public sealed class PricesViewModel : ThrottledNotifyPropertyChangedBase
+public string? SearchText
 {
-    private decimal _bid;
-    private decimal _ask;
-    private string? _searchText;
-
-    public decimal Bid
+    get => _searchText;
+    set
     {
-        get => _bid;
-        set
-        {
-            if (_bid == value)
-                return;
+        if (_searchText == value)
+            return;
 
-            _bid = value;
+        _searchText = value;
 
-            OnPropertyChangedThrottled(
-                propertyName: nameof(Bid),
-                value: value,
-                callback: RecalculateSpread,
-                milliseconds: 300);
-        }
-    }
-
-    public decimal Ask
-    {
-        get => _ask;
-        set
-        {
-            if (_ask == value)
-                return;
-
-            _ask = value;
-
-            OnPropertyChangedThrottled(
-                propertyName: nameof(Ask),
-                value: value,
-                callback: RecalculateSpread,
-                milliseconds: 300);
-        }
-    }
-
-    public string? SearchText
-    {
-        get => _searchText;
-        set
-        {
-            if (_searchText == value)
-                return;
-
-            _searchText = value;
-
-            OnPropertyChangedThrottled(
-                propertyName: nameof(SearchText),
-                value: value,
-                callback: () => Search(_searchText),
-                milliseconds: 500);
-        }
-    }
-
-    private void RecalculateSpread()
-    {
-        decimal spread = _ask - _bid;
-
-        // Uses latest Bid and Ask values.
-    }
-
-    private void Search(string? searchText)
-    {
-        // Uses latest SearchText value.
+        OnPropertyChangedThrottled(
+            propertyName: nameof(SearchText),
+            value: value,
+            callback: () => Search(_searchText),
+            milliseconds: 500,
+            id: InternalId);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
