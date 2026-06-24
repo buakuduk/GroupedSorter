@@ -1,0 +1,275 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Threading;
+using System.Threading.Tasks;
+
+public abstract class ThrottledNotifyPropertyChangedBase : INotifyPropertyChanged, IDisposable
+{
+    private readonly object _gate = new();
+
+    private readonly Dictionary<string, ThrottleState> _throttles = new();
+
+    private readonly SynchronizationContext? _syncContext;
+
+    private bool _disposed;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected ThrottledNotifyPropertyChangedBase()
+    {
+        // Construct the ViewModel on the UI thread so notifications marshal back correctly.
+        _syncContext = SynchronizationContext.Current;
+    }
+
+    protected void OnPropertyChanged(string propertyName)
+    {
+        RaiseOnCapturedContext(propertyName, callback: null);
+    }
+
+    protected void OnPropertyChangedThrottled(
+        string propertyName,
+        object? value = null,
+        Action? callback = null,
+        int milliseconds = 300)
+    {
+        if (milliseconds <= 0)
+        {
+            DebugWrite("UNTHROTTLED", propertyName, value);
+            RaiseOnCapturedContext(propertyName, callback);
+            return;
+        }
+
+        bool shouldStartTimer = false;
+
+        DebugWrite("THROTTLED", propertyName, value);
+
+        lock (_gate)
+        {
+            if (_disposed)
+                return;
+
+            if (!_throttles.TryGetValue(propertyName, out var state))
+            {
+                state = new ThrottleState();
+                _throttles[propertyName] = state;
+            }
+
+            // Store only the latest value and callback.
+            // Older values are deliberately overwritten.
+            state.HasPendingNotification = true;
+            state.LatestValue = value;
+            state.Callback = callback;
+
+            // Start one timer loop per property only.
+            if (!state.IsTimerRunning)
+            {
+                state.IsTimerRunning = true;
+                shouldStartTimer = true;
+            }
+        }
+
+        if (shouldStartTimer)
+        {
+            _ = RunThrottleLoopAsync(propertyName, milliseconds);
+        }
+    }
+
+    private async Task RunThrottleLoopAsync(
+        string propertyName,
+        int milliseconds)
+    {
+        while (true)
+        {
+            await Task.Delay(milliseconds).ConfigureAwait(false);
+
+            object? latestValue;
+            Action? callback;
+
+            lock (_gate)
+            {
+                if (_disposed)
+                    return;
+
+                if (!_throttles.TryGetValue(propertyName, out var state))
+                    return;
+
+                if (!state.HasPendingNotification)
+                {
+                    state.IsTimerRunning = false;
+                    _throttles.Remove(propertyName);
+                    return;
+                }
+
+                state.HasPendingNotification = false;
+                latestValue = state.LatestValue;
+                callback = state.Callback;
+            }
+
+            DebugWrite("UNTHROTTLED", propertyName, latestValue);
+
+            RaiseOnCapturedContext(propertyName, callback);
+        }
+    }
+
+    private void RaiseOnCapturedContext(
+        string propertyName,
+        Action? callback)
+    {
+        void Raise()
+        {
+            PropertyChanged?.Invoke(
+                this,
+                new PropertyChangedEventArgs(propertyName));
+
+            callback?.Invoke();
+        }
+
+        if (_syncContext is not null)
+        {
+            _syncContext.Post(_ => Raise(), null);
+        }
+        else
+        {
+            Raise();
+        }
+    }
+
+    [Conditional("DEBUG")]
+    private static void DebugWrite(
+        string state,
+        string propertyName,
+        object? value)
+    {
+        if (!Debugger.IsAttached)
+            return;
+
+        Debug.WriteLine(
+            $"{DateTime.Now:HH:mm:ss.fff} [{state}] {propertyName} = {value}");
+    }
+
+    public void Dispose()
+    {
+        lock (_gate)
+        {
+            if (_disposed)
+                return;
+
+            _disposed = true;
+            _throttles.Clear();
+        }
+    }
+
+    private sealed class ThrottleState
+    {
+        public bool IsTimerRunning { get; set; }
+
+        public bool HasPendingNotification { get; set; }
+
+        public object? LatestValue { get; set; }
+
+        public Action? Callback { get; set; }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public sealed class PricesViewModel : ThrottledNotifyPropertyChangedBase
+{
+    private decimal _bid;
+    private decimal _ask;
+    private string? _searchText;
+
+    public decimal Bid
+    {
+        get => _bid;
+        set
+        {
+            if (_bid == value)
+                return;
+
+            _bid = value;
+
+            OnPropertyChangedThrottled(
+                propertyName: nameof(Bid),
+                value: value,
+                callback: RecalculateSpread,
+                milliseconds: 300);
+        }
+    }
+
+    public decimal Ask
+    {
+        get => _ask;
+        set
+        {
+            if (_ask == value)
+                return;
+
+            _ask = value;
+
+            OnPropertyChangedThrottled(
+                propertyName: nameof(Ask),
+                value: value,
+                callback: RecalculateSpread,
+                milliseconds: 300);
+        }
+    }
+
+    public string? SearchText
+    {
+        get => _searchText;
+        set
+        {
+            if (_searchText == value)
+                return;
+
+            _searchText = value;
+
+            OnPropertyChangedThrottled(
+                propertyName: nameof(SearchText),
+                value: value,
+                callback: () => Search(_searchText),
+                milliseconds: 500);
+        }
+    }
+
+    private void RecalculateSpread()
+    {
+        decimal spread = _ask - _bid;
+
+        // Uses latest Bid and Ask values.
+    }
+
+    private void Search(string? searchText)
+    {
+        // Uses latest SearchText value.
+    }
+}
